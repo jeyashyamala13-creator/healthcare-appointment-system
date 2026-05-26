@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment | Healthcare System{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-transparent border-bottom-0 p-5 pb-0 text-center">
+                    <div class="card-header bg-transparent border-bottom-0 p-5 pb-0 text-center">
+    <h2 class="fw-bold mb-2">Book Appointment</h2>
+    <p class="text-muted">with <span class="fw-bold text-dark">Dr. {% if doctor.user.first_name %}{{ doctor.user.first_name }} {{ doctor.user.last_name }}{% else %}{{ doctor.user.username|title }}{% endif %}</span></p>
+</div>
+                </div>
+                
+                <div class="card-body p-5 pt-4">
+                    <form method="POST" action="{% url 'appointments:book_appointment' doctor.id %}">
+                        {% csrf_token %}
+                        
+                        <h5 class="fw-bold mb-4 border-bottom pb-2">1. Select Available Time Slot</h5>
+                        
+                        {% if slots %}
+                            <div class="row g-3 mb-5">
+                                {% regroup slots by date as date_list %}
+                                
+                                {% for date_group in date_list %}
+                                    <div class="col-12 mt-4">
+                                        <h6 class="text-primary fw-bold mb-3"><i class="fas fa-calendar-day me-2"></i>{{ date_group.grouper|date:"l, F j, Y" }}</h6>
+                                    </div>
+                                    {% for slot in date_group.list %}
+                                        <div class="col-md-4 col-sm-6">
+                                            <input type="radio" class="btn-check" name="slot_id" id="slot_{{ slot.id }}" value="{{ slot.id }}" required>
+                                            <label class="btn btn-outline-primary w-100 rounded-3 py-3" for="slot_{{ slot.id }}">
+                                                <i class="fas fa-clock mb-2 d-block fs-5"></i>
+                                                <span class="fw-bold">{{ slot.start_time|time:"g:i A" }}</span>
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning rounded-4 p-4 text-center mb-5">
+                                <i class="fas fa-exclamation-circle fa-2x mb-2"></i>
+                                <h6 class="fw-bold mb-0">No slots available</h6>
+                                <p class="small mb-0 mt-1">This doctor currently has no available appointments scheduled.</p>
+                            </div>
+                        {% endif %}
+
+                        <h5 class="fw-bold mb-4 border-bottom pb-2">2. Additional Details</h5>
+                        <div class="mb-4">
+                            <label class="form-label fw-medium">{{ form.patient_notes.label }}</label>
+                            {{ form.patient_notes }}
+                            <div class="form-text">Briefly describe your symptoms so the doctor can prepare for your visit.</div>
+                        </div>
+
+                        <div class="bg-light p-4 rounded-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted fw-medium">Consultation Fee</span>
+                                <span class="fw-bold text-dark fs-5"><i class="fas fa-rupee-sign"></i> {{ doctor.consultation_fee }}</span>
+                            </div>
+                            <small class="text-muted d-block text-end">Payment will be collected at the hospital.</small>
+                        </div>
+
+                        <button type="submit" class="btn custom-btn-primary w-100 py-3 rounded-pill fw-bold shadow-lg" {% if not slots %}disabled{% endif %}>
+                            Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

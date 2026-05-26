@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Healthcare System{% endblock %}
+
+{% block content %}
+<style>
+    /* Custom Styles specific to Home Page */
+    .hero-banner {
+        background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+        padding: 80px 0;
+    }
+    .quick-service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(13, 110, 253, 0.15) !important;
+    }
+    .stats-bg {
+        background: var(--primary-gradient);
+        color: white;
+    }
+    .timeline-step {
+        position: relative;
+        text-align: center;
+    }
+    .timeline-icon {
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        color: var(--primary-color);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .emergency-section {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+    }
+</style>
+
+<section class="hero-banner position-relative overflow-hidden">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 z-index-2">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Health Comes First</span>
+                <h1 class="display-4 fw-bold text-dark mb-4 lh-sm">
+                    Book Your Healthcare <br> <span class="gradient-text">Appointment Online</span>
+                </h1>
+                <p class="lead text-muted mb-5">
+                    Find trusted doctors, schedule appointments, and consult online from anywhere. Your health, our priority.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#featured-doctors" class="btn custom-btn-primary btn-lg rounded-pill px-5 shadow">Book Appointment</a>
+                    <a href="{% url 'doctors:doctor_list' %}" class="btn btn-outline-primary btn-lg rounded-pill px-5 bg-white">Find Doctors</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 z-index-2">
+                <div class="card glass-card border-0 shadow-lg rounded-4 p-4 p-md-5 mx-auto" style="max-width: 450px;">
+                    <h4 class="fw-bold mb-4">Quick Appointment</h4>
+                    <form action="{% url 'doctors:doctor_list' %}" method="GET">
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Select Specialty</label>
+                            <select name="specialization" class="form-select border-0 bg-light p-3 rounded-3">
+                                <option value="">All Specialties</option>
+                                {% for spec in specializations %}
+                                    <option value="{{ spec.name }}">{{ spec.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-muted">Search Name</label>
+                            <input type="text" name="q" class="form-control border-0 bg-light p-3 rounded-3" placeholder="Doctor or Hospital name...">
+                        </div>
+                        <button type="submit" class="btn custom-btn-primary w-100 rounded-pill py-3 fw-bold shadow">
+                            Search Doctors <i class="fas fa-search ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mt-n5 position-relative z-index-2">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'doctors:doctor_list' %}" class="text-decoration-none text-dark">
+                    <div class="card quick-service-card bg-white border-0 shadow-sm rounded-4 p-4 text-center transition-all h-100">
+                        <div class="bg-primary-subtle p-3 rounded-circle d-inline-block mb-3 mx-auto">
+                            <i class="fas fa-user-md fs-3 text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">Find Doctor</h6>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'doctors:doctor_list' %}" class="text-decoration-none text-dark">
+                    <div class="card quick-service-card bg-white border-0 shadow-sm rounded-4 p-4 text-center transition-all h-100">
+                        <div class="bg-success-subtle p-3 rounded-circle d-inline-block mb-3 mx-auto">
+                            <i class="fas fa-calendar-check fs-3 text-success"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">Book Appointment</h6>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'appointments:patient_appointments' %}" class="text-decoration-none text-dark">
+                    <div class="card quick-service-card bg-white border-0 shadow-sm rounded-4 p-4 text-center transition-all h-100">
+                        <div class="bg-warning-subtle p-3 rounded-circle d-inline-block mb-3 mx-auto">
+                            <i class="fas fa-video fs-3 text-warning"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">Join Video Call</h6>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-6 col-lg-3">
+                <a href="{% url 'prescriptions:patient_prescriptions' %}" class="text-decoration-none text-dark">
+                    <div class="card quick-service-card bg-white border-0 shadow-sm rounded-4 p-4 text-center transition-all h-100">
+                        <div class="bg-danger-subtle p-3 rounded-circle d-inline-block mb-3 mx-auto">
+                            <i class="fas fa-file-prescription fs-3 text-danger"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">Download Rx</h6>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container my-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Medical <span class="text-primary">Departments</span></h2>
+            <p class="text-muted">Find the right specialist for your specific health needs.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            {% for spec in specializations %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="{% url 'doctors:doctor_list' %}?specialization={{ spec.name }}" class="text-decoration-none">
+                    <div class="card bg-white p-4 text-center rounded-4 shadow-hover transition-all border-0 h-100">
+                        <div class="mx-auto mb-3">
+                            {% if 'Cardio' in spec.name %}<i class="fas fa-heartbeat fs-1 text-danger"></i>
+                            {% elif 'Neuro' in spec.name %}<i class="fas fa-brain fs-1 text-primary"></i>
+                            {% elif 'Ortho' in spec.name %}<i class="fas fa-bone fs-1 text-secondary"></i>
+                            {% elif 'Pedia' in spec.name %}<i class="fas fa-baby fs-1 text-info"></i>
+                            {% elif 'Ophthal' in spec.name %}<i class="fas fa-eye fs-1 text-success"></i>
+                            {% elif 'Derma' in spec.name %}<i class="fas fa-allergies fs-1 text-warning"></i>
+                            {% elif 'Dental' in spec.name %}<i class="fas fa-tooth fs-1 text-dark"></i>
+                            {% else %}<i class="fas fa-stethoscope fs-1 text-primary"></i>{% endif %}
+                        </div>
+                        <h6 class="fw-bold text-dark mb-0">{{ spec.name }}</h6>
+                        <span class="small text-primary mt-2 d-inline-block opacity-0 transition-all hover-show">View Doctors <i class="fas fa-arrow-right ms-1"></i></span>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+                <p class="text-center text-muted">No departments added by admin yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-show { opacity: 0; }
+    .card:hover .hover-show { opacity: 1; }
+</style>
+
+<section id="featured-doctors" class="py-5">
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h2 class="fw-bold">Featured <span class="text-primary">Doctors</span></h2>
+                <p class="text-muted mb-0">Highly rated and experienced professionals.</p>
+            </div>
+            <a href="{% url 'doctors:doctor_list' %}" class="btn btn-outline-primary rounded-pill d-none d-md-inline-block px-4">View All</a>
+        </div>
+        
+        <div class="row g-4">
+            {% for doctor in featured_doctors %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden transition-all shadow-hover bg-white">
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center position-relative" style="height: 220px; background: #e9ecef;">
+                        {% if doctor.user.profile_picture %}
+                            <img src="{{ doctor.user.profile_picture.url }}" alt="Doctor" class="w-100 h-100 object-fit-cover">
+                        {% else %}
+                            <i class="fas fa-user-md fa-4x text-secondary opacity-50"></i>
+                        {% endif %}
+                        <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-white bg-opacity-75 backdrop-blur text-center">
+                            <span class="text-warning fw-bold"><i class="fas fa-star"></i> 5.0 Rating</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h5 class="fw-bold mb-1 text-truncate">Dr. {{ doctor.user.first_name|default:doctor.user.username|title }} {{ doctor.user.last_name }}</h5>
+                        <p class="text-primary fw-medium mb-2">{{ doctor.specialization.name }}</p>
+                        <p class="small text-muted mb-3"><i class="fas fa-award me-1"></i> {{ doctor.experience_years }} Years Experience</p>
+                        
+                        <div class="bg-light p-2 rounded-3 mb-3 d-flex justify-content-between align-items-center px-3">
+                            <span class="small text-muted">Consultation</span>
+                            <span class="fw-bold text-success">₹{{ doctor.consultation_fee }}</span>
+                        </div>
+                        <a href="{% url 'appointments:book_appointment' doctor.id %}" class="btn custom-btn-primary w-100 rounded-pill fw-semibold shadow-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <p class="text-center text-muted">No featured doctors available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 stats-bg">
+    <div class="container py-4">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <h1 class="display-4 fw-bold mb-0">500+</h1>
+                <p class="mb-0 text-white-50 fs-5">Doctors</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h1 class="display-4 fw-bold mb-0">50k+</h1>
+                <p class="mb-0 text-white-50 fs-5">Patients</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h1 class="display-4 fw-bold mb-0">25+</h1>
+                <p class="mb-0 text-white-50 fs-5">Departments</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h1 class="display-4 fw-bold mb-0">15+</h1>
+                <p class="mb-0 text-white-50 fs-5">Hospitals</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 my-5">
+    <div class="container">
+        <div class="card glass-card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-5 bg-primary-subtle d-flex justify-content-center p-5 h-100">
+                    <i class="fas fa-user-md fa-10x text-primary opacity-50"></i>
+                </div>
+                <div class="col-md-7 p-5">
+                    <h2 class="fw-bold mb-3">Consult Doctors <span class="text-primary">Anytime, Anywhere</span></h2>
+                    <p class="text-muted mb-4">Skip the travel and get expert medical advice from the comfort of your home.</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6"><i class="fas fa-check-circle text-success me-2"></i>Video Call</div>
+                        <div class="col-sm-6"><i class="fas fa-check-circle text-success me-2"></i>Chat Consultation</div>
+                        <div class="col-sm-6"><i class="fas fa-check-circle text-success me-2"></i>E-Prescription</div>
+                        <div class="col-sm-6"><i class="fas fa-check-circle text-success me-2"></i>Secure Records</div>
+                    </div>
+                    <a href="{% url 'doctors:doctor_list' %}" class="btn custom-btn-primary btn-lg rounded-pill px-5 shadow">Start Consultation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Easy <span class="text-primary">Appointment Process</span></h2>
+            <p class="text-muted">4 simple steps to get your treatment started.</p>
+        </div>
+        <div class="row g-4 position-relative">
+            <div class="position-absolute top-50 start-0 w-100 border-top border-primary border-2 opacity-25 d-none d-lg-block" style="z-index: 1;"></div>
+            
+            <div class="col-md-6 col-lg-3 z-index-2">
+                <div class="timeline-step">
+                    <div class="timeline-icon"><i class="fas fa-search"></i></div>
+                    <h5 class="fw-bold">1. Search Doctor</h5>
+                    <p class="text-muted small">Find the best doctor for your needs.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 z-index-2">
+                <div class="timeline-step">
+                    <div class="timeline-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h5 class="fw-bold">2. Choose Date</h5>
+                    <p class="text-muted small">Select an available time slot.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 z-index-2">
+                <div class="timeline-step">
+                    <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+                    <h5 class="fw-bold">3. Confirm Booking</h5>
+                    <p class="text-muted small">Fill your details and confirm.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 z-index-2">
+                <div class="timeline-step">
+                    <div class="timeline-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <h5 class="fw-bold">4. Meet Doctor</h5>
+                    <p class="text-muted small">Consult at hospital or online.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 emergency-section text-center">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-3"><i class="fas fa-ambulance me-2"></i> Emergency Helpline</h2>
+        <p class="fs-5 mb-4">24/7 Emergency Care Available for Critical Situations.</p>
+        <h1 class="display-3 fw-bold mb-4">+91 98765 43210</h1>
+        <a href="tel:+919876543210" class="btn btn-light btn-lg rounded-pill px-5 text-danger fw-bold shadow">Call Now</a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container my-4 text-center">
+        <h3 class="fw-bold mb-3">Stay Updated With Healthcare Tips</h3>
+        <p class="text-muted mb-4">Subscribe to our newsletter for the latest health advice and hospital updates.</p>
+        <form class="d-flex justify-content-center mx-auto" style="max-width: 500px;">
+            <input type="email" class="form-control rounded-start-pill py-3 px-4 border-end-0 bg-light" placeholder="Enter your email address..." required>
+            <button type="submit" class="btn custom-btn-primary rounded-end-pill px-4 fw-bold shadow-sm">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

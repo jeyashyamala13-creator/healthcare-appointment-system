@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dr. {{ doctor.user.first_name }} | Healthcare System{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard:home' %}" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'doctors:doctor_list' %}" class="text-decoration-none">Doctors</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Dr. {{ doctor.user.first_name }}</li>
+                </ol>
+            </nav>
+
+            <div class="card glass-card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-light d-flex flex-column align-items-center justify-content-center p-5 border-end">
+                        <div class="profile-img-container mb-4 position-relative" style="width: 180px; height: 180px;">
+                            {% if doctor.user.profile_picture %}
+                                <img src="{{ doctor.user.profile_picture.url }}" alt="Profile" class="w-100 h-100 rounded-circle object-fit-cover shadow border border-4 border-white">
+                            {% else %}
+                                <div class="w-100 h-100 rounded-circle bg-white d-flex align-items-center justify-content-center shadow border border-4 border-white">
+                                    <i class="fas fa-user-md fs-1 text-primary"></i>
+                                </div>
+                            {% endif %}
+                            <span class="position-absolute bottom-0 end-0 bg-success border border-3 border-white rounded-circle p-2" title="Verified Professional"></span>
+                        </div>
+                        <h4 class="fw-bold mb-1 text-center">Dr. {{ doctor.user.first_name|default:doctor.user.username|title }} {{ doctor.user.last_name }}</h4>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">{{ doctor.specialization.name }}</span>
+                        <div class="text-center w-100">
+                            <hr class="text-muted opacity-25">
+                            <p class="mb-1 text-muted small">Consultation Fee</p>
+                            <h5 class="fw-bold text-success"><i class="fas fa-rupee-sign"></i> {{ doctor.consultation_fee }}</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8 p-5">
+                        <h4 class="fw-bold border-bottom pb-3 mb-4">Professional Overview</h4>
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light p-3 rounded-3 me-3 text-primary">
+                                        <i class="fas fa-hospital fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted small mb-0">Current Hospital</p>
+                                        <h6 class="fw-bold mb-0">{{ doctor.hospital_name }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light p-3 rounded-3 me-3 text-warning">
+                                        <i class="fas fa-award fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted small mb-0">Experience</p>
+                                        <h6 class="fw-bold mb-0">{{ doctor.experience_years }} Years</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light p-3 rounded-3 me-3 text-info">
+                                        <i class="fas fa-id-card fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-muted small mb-0">Registration No.</p>
+                                        <h6 class="fw-bold mb-0">{{ doctor.registration_number }}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h5 class="fw-bold mb-3">About</h5>
+                            <p class="text-muted lh-lg">{{ doctor.bio|default:"This doctor has not provided a biography yet." }}</p>
+                        </div>
+
+                        <div class="d-grid">
+                            <a href="{% url 'appointments:book_appointment' doctor.id %}" class="btn custom-btn-primary btn-lg rounded-pill py-3 fw-bold shadow">
+                                Proceed to Book Appointment <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

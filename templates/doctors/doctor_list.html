@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Find Doctors | Healthcare System{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8">
+            <h2 class="fw-bold">Find a <span class="text-primary">Specialist</span></h2>
+            <p class="text-muted">Browse our network of trusted medical professionals.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="card glass-card border-0 shadow-sm rounded-4 sticky-top" style="top: 100px;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Filters</h5>
+                    <form method="GET" action="{% url 'doctors:doctor_list' %}">
+                        <div class="mb-4">
+                            <label class="form-label small fw-medium">Search Name/Hospital</label>
+                            <input type="text" name="q" class="form-control" value="{{ search_query|default:'' }}" placeholder="e.g. Apollo...">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label small fw-medium">Specialization</label>
+                            <select name="specialization" class="form-select">
+                                <option value="">All Specialties</option>
+                                {% for spec in specializations %}
+                                    <option value="{{ spec.name }}" {% if current_filter == spec.name %}selected{% endif %}>
+                                        {{ spec.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn custom-btn-primary w-100 rounded-pill shadow-sm">Apply Filters</button>
+                        {% if search_query or current_filter %}
+                            <a href="{% url 'doctors:doctor_list' %}" class="btn btn-light w-100 rounded-pill mt-2 border">Clear All</a>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="row g-4">
+                {% for doctor in doctors %}
+                    <div class="col-md-6 col-xl-4">
+                        <div class="doctor-card card h-100 border-0 rounded-4 shadow-sm overflow-hidden transition-all bg-white">
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center position-relative" style="height: 180px; background: #e9ecef;">
+    {% if doctor.user.profile_picture %}
+        <img src="{{ doctor.user.profile_picture.url }}" alt="Doctor" class="w-100 h-100 object-fit-cover">
+    {% else %}
+        <div class="d-flex flex-column align-items-center justify-content-center text-secondary opacity-50">
+            <i class="fas fa-user-md fa-4x mb-2"></i>
+            <span class="small fw-medium">No Image</span>
+        </div>
+    {% endif %}
+    <span class="badge bg-success position-absolute top-0 end-0 m-2 shadow-sm rounded-pill px-3 py-2">Verified</span>
+</div>
+<div class="card-body p-4">
+    <h5 class="fw-bold mb-1">Dr. {{ doctor.user.first_name|default:doctor.user.username|title }} {{ doctor.user.last_name }}</h5>
+    <p class="text-primary fw-medium mb-2">{{ doctor.specialization.name }}</p>
+                                <p class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ doctor.hospital_name }}</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-4 text-muted small bg-light p-2 rounded-3">
+                                    <span><i class="fas fa-award me-1 text-warning"></i> {{ doctor.experience_years }} Yrs Exp</span>
+                                    <span><i class="fas fa-rupee-sign me-1 text-success"></i> {{ doctor.consultation_fee }}</span>
+                                </div>
+                                <a href="{% url 'doctors:doctor_detail' doctor.id %}" class="btn custom-btn-primary w-100 rounded-pill fw-semibold">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12 text-center py-5">
+                        <div class="glass-card p-5 rounded-4 d-inline-block">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h4 class="fw-bold text-dark">No doctors found</h4>
+                            <p class="text-muted">Try adjusting your search filters.</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

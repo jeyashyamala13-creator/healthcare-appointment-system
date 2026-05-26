@@ -1,0 +1,70 @@
+<nav class="navbar custom-navbar glassmorphism-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold gradient-text" href="{% url 'dashboard:home' %}">
+            <i class="fas fa-heartbeat me-2"></i>HealthCare
+        </a>
+
+        <div class="desktop-menu d-none d-lg-flex align-items-center">
+    <a href="{% url 'dashboard:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-bold text-primary{% endif %}">Home</a>
+    <a href="{% url 'doctors:doctor_list' %}" class="nav-link {% if request.resolver_match.app_name == 'doctors' %}active fw-bold text-primary{% endif %}">Find Doctors</a>
+    
+    {% if user.is_authenticated %}
+        {% if user.is_patient %}
+            <a href="{% url 'appointments:patient_appointments' %}" class="nav-link">My Appointments</a>
+            <a href="{% url 'reports:patient_reports' %}" class="nav-link">Medical Reports</a>
+            <a href="{% url 'prescriptions:patient_prescriptions' %}" class="nav-link">Prescriptions</a>
+            <a href="{% url 'accounts:profile' %}" class="nav-link">Profile</a>
+            
+        {% elif user.is_doctor %}
+            <a href="{% url 'appointments:doctor_appointments' %}" class="nav-link text-success fw-bold"><i class="fas fa-stethoscope"></i> Doctor Dashboard</a>
+            <a href="{% url 'doctors:doctor_profile' %}" class="nav-link">Profile</a>
+        {% elif user.is_administrator or user.is_superuser %}
+            <a href="/admin/" class="nav-link text-danger fw-bold" target="_blank"><i class="fas fa-cog"></i> Admin Panel</a>
+        {% endif %}
+        
+        <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger btn-sm ms-3 rounded-pill px-4">Logout</a>
+    {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-sm ms-3 rounded-pill px-4">Login</a>
+        <a href="{% url 'accounts:register' %}" class="btn custom-btn-primary btn-sm ms-2 rounded-pill px-4">Register</a>
+    {% endif %}
+</div>
+
+        <button class="hamburger-btn d-md-none" id="hamburgerBtn" aria-label="Toggle menu">
+            <i class="fas fa-bars fs-3 text-primary"></i>
+        </button>
+    </div>
+</nav>
+
+<div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header d-flex justify-content-between align-items-center p-3 border-bottom">
+        <span class="fw-bold fs-5 text-primary">Menu</span>
+        <button class="close-sidebar-btn btn border-0" id="closeSidebarBtn">
+            <i class="fas fa-times fs-4 text-secondary"></i>
+        </button>
+    </div>
+    <div class="sidebar-content p-3 d-flex flex-column gap-3">
+        <a href="{% url 'dashboard:home' %}" class="mobile-link"><i class="fas fa-home me-2"></i>Home</a>
+        <a href="{% url 'doctors:doctor_list' %}" class="mobile-link"><i class="fas fa-user-md me-2"></i>Find Doctors</a>
+        
+        <hr class="text-muted my-1">
+
+        {% if user.is_authenticated %}
+            {% if user.is_patient %}
+                <a href="{% url 'appointments:patient_appointments' %}" class="mobile-link"><i class="fas fa-calendar-check me-2"></i>My Appointments</a>
+                <a href="{% url 'reports:patient_reports' %}" class="mobile-link"><i class="fas fa-file-medical me-2"></i>Medical Reports</a>
+                <a href="{% url 'prescriptions:patient_prescriptions' %}" class="mobile-link"><i class="fas fa-prescription me-2"></i>Prescriptions</a>
+                <a href="{% url 'accounts:profile' %}" class="mobile-link"><i class="fas fa-user me-2"></i>Profile</a>
+            {% elif user.is_doctor %}
+                <a href="{% url 'appointments:doctor_appointments' %}" class="mobile-link text-success fw-bold"><i class="fas fa-stethoscope me-2"></i>Dashboard</a>
+                <a href="{% url 'doctors:doctor_profile' %}" class="mobile-link"><i class="fas fa-user-md me-2"></i>Profile</a>
+            {% elif user.is_administrator or user.is_superuser %}
+                <a href="/admin/" class="mobile-link text-danger fw-bold"><i class="fas fa-cog me-2"></i>Admin Panel</a>
+            {% endif %}
+            
+            <a href="{% url 'accounts:logout' %}" class="btn btn-danger w-100 rounded-pill mt-3">Logout</a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary w-100 rounded-pill">Login</a>
+            <a href="{% url 'accounts:register' %}" class="btn custom-btn-primary w-100 rounded-pill mt-2">Register</a>
+        {% endif %}
+    </div>
+</div>
